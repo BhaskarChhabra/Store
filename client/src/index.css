@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* 1. Global Reset to prevent double scrolls */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* 2. Marquee Animation Fix */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex !important;
+  width: fit-content;
+  animation: marquee 30s linear infinite; /* Adjusted speed to 30s for better readability */
+}
+
+/* 3. Smooth Custom Scroller for Main Content */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb23 {
+  background: #e5e7eb;
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #d1d5db;
+}
+
+/* Printing logic */
+@media print {
+  body * { visibility: hidden; }
+  .print\:block, .print\:block * { visibility: visible; }
+  .print\:block { position: absolute; left: 0; top: 0; width: 100%; }
+}
