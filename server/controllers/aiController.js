@@ -1,7 +1,6 @@
 import { GoogleGenerativeAI } from "@google/generative-ai"; // Or OpenAI
 import dotenv from "dotenv";
 dotenv.config(); 
-const API_KEY = "AIzaSyA31hP5ku0acmuO0OU7IqIiMnXEefo4Qs4"; 
 const genAI = new GoogleGenerativeAI(API_KEY);
 // controllers/aiController.js update
 // controllers/aiController.js
